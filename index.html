@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <title>Usman’s AI Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Usman’s AI Studio home">
+                <span class="brand-mark" aria-hidden="true">✳</span>
+                <span class="brand-name">usman<span class="brand-accent">.ai</span></span>
+            </a>
+            <div class="topbar-actions">
+                <span class="model-pill"><span class="status-dot"></span><span id="model-label">Groq · Llama 3.3 70B</span></span>
+                <button class="icon-button settings-button" id="settings-button" type="button" aria-label="Configure Groq API key" title="API key settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <section class="chat-panel" aria-label="AI chat">
+            <div class="chat-heading">
+                <div>
+                    <p class="eyebrow">YOUR AI ASSISTANT</p>
+                    <h1>What can I help with?</h1>
+                    <p class="heading-copy">A little help with the big (and small) things.</p>
+                </div>
+                <button id="new-chat-button" class="new-chat-button" type="button" title="Start a new chat">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    <span>New chat</span>
+                </button>
+            </div>
+
+            <div class="chat-body" id="chat-body" aria-live="polite" aria-label="Conversation">
+                <div class="welcome-card" id="welcome-card">
+                    <div class="welcome-icon" aria-hidden="true">✳</div>
+                    <h2>Hey there, Usman.</h2>
+                    <p>Ask me anything, brainstorm an idea, or drop in an image to explore.</p>
+                    <div class="suggestion-grid">
+                        <button class="suggestion-card" type="button" data-prompt="Help me come up with a creative idea for a personal project.">
+                            <span class="suggestion-icon violet">✦</span>
+                            <span><strong>Brainstorm ideas</strong><small>Get unstuck and think bigger</small></span>
+                            <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                        </button>
+                        <button class="suggestion-card" type="button" data-prompt="Explain a complex topic simply, with an example.">
+                            <span class="suggestion-icon blue">⌘</span>
+                            <span><strong>Explain something</strong><small>Make the tricky feel simple</small></span>
+                            <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                        </button>
+                        <button class="suggestion-card" type="button" data-prompt="Help me write a clear, friendly message about ">
+                            <span class="suggestion-icon amber">✎</span>
+                            <span><strong>Write something</strong><small>Find just the right words</small></span>
+                            <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                        </button>
+                        <button class="suggestion-card" type="button" data-prompt="Give me a practical step-by-step plan for ">
+                            <span class="suggestion-icon green">↗</span>
+                            <span><strong>Make a plan</strong><small>Turn a goal into next steps</small></span>
+                            <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <div class="emoji-picker" id="emoji-picker" aria-label="Choose an emoji"></div>
+                <p class="composer-status" id="composer-status" role="alert" hidden></p>
+                <div class="attachment-preview" id="attachment-preview" hidden>
+                    <img class="file-preview" id="file-preview" alt="Selected image preview">
+                    <span class="attachment-name" id="attachment-name"></span>
+                    <button type="button" id="file-cancel" class="remove-attachment" aria-label="Remove attached image">×</button>
+                </div>
+                <form class="chat-form" id="chat-form">
+                    <textarea id="message-input" class="message-input" placeholder="Message Usman’s AI..." rows="1" aria-label="Your message"></textarea>
+                    <div class="chat-controls">
+                        <button type="button" id="emoji-button" class="tool-button" aria-label="Add emoji" title="Add emoji">☺</button>
+                        <input type="file" accept="image/*" id="file-input" hidden>
+                        <button type="button" id="file-upload" class="tool-button" aria-label="Attach an image" title="Attach an image">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.4 11.1-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg>
+                        </button>
+                        <button type="submit" id="send-message" class="send-button" aria-label="Send message" title="Send message">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+                        </button>
+                    </div>
+                </form>
+                <p class="composer-note">Groq-powered · Your API key stays in this browser <span>·</span> <button type="button" id="footer-settings">Key settings</button></p>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+        <form method="dialog" class="dialog-dismiss-form">
+            <button class="dialog-close" aria-label="Close settings">×</button>
+        </form>
+        <div class="dialog-icon" aria-hidden="true">⌘</div>
+        <p class="eyebrow">CONNECT YOUR ACCOUNT</p>
+        <h2 id="settings-title">Groq API key</h2>
+        <p class="dialog-copy">Add your key to start chatting. It’s saved only in this browser and sent directly to Groq when you chat.</p>
+        <label class="model-label" for="model-select">Chat model</label>
+        <select id="model-select" class="model-select">
+            <option value="llama-3.3-70b-versatile">Llama 3.3 70B · general chat</option>
+            <option value="qwen/qwen3.8-27b">Qwen 3.8 27B · image understanding</option>
+        </select>
+        <p class="model-help">Llama is the default. Choose Qwen to analyze images.</p>
+        <form id="key-form" class="key-form">
+            <label for="api-key-input">Secret key</label>
+            <div class="key-input-wrap">
+                <input type="password" id="api-key-input" autocomplete="off" placeholder="gsk_••••••••••••••••••••••••" spellcheck="false">
+                <button type="button" id="toggle-key-visibility" class="reveal-key" aria-label="Show API key">Show</button>
+            </div>
+            <p class="key-status" id="key-status" aria-live="polite"></p>
+            <button type="submit" class="save-key-button">Save API key <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="security-note">
+            <span aria-hidden="true">ⓘ</span>
+            <p>For personal use only. Anyone with access to this browser can use the saved key. Don’t host this page publicly with your key.</p>
+        </div>
+        <div class="dialog-bottom">
+            <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Get a Groq API key ↗</a>
+            <button type="button" class="clear-key-button" id="clear-key-button">Remove saved key</button>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
